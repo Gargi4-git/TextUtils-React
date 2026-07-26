@@ -1,31 +1,37 @@
 import React from "react";
 
 export default function About(props) {
-  const [myStyle, setMyStyle] = React.useState({
-        color: 'white',
-        backgroundColor: 'black'
-    });
+  // const [myStyle, setMyStyle] = React.useState({
+  //       color: 'black',
+  //       backgroundColor: 'white'
+  //   });
     
-    const [btnText, setBtnText] = React.useState("Enable Light Mode");
+    // const [btnText, setBtnText] = React.useState("Enable Light Mode");
 
-    const[btnColor, setBtnColor] = React.useState("btn btn-light");
+    // const[btnColor, setBtnColor] = React.useState("btn btn-light");
 
-    const tooggleStyle = () => {
-        if(myStyle.color === 'white'){
-            setMyStyle({
-                color: 'black',
-                backgroundColor: 'white'
-            })
-            setBtnText("Enable Dark Mode");
-            setBtnColor("btn btn-dark");
-        } else {
-            setMyStyle({
-                color: 'white',
-                backgroundColor: 'black'
-            })
-            setBtnText("Enable Light Mode");
-            setBtnColor("btn btn-light");
-        }
+    // const toggleStyle = () => {
+    //     if(myStyle.color === 'white'){
+    //         setMyStyle({
+    //             color: 'black',
+    //             backgroundColor: 'white'
+    //         })
+    //         setBtnText("Enable Dark Mode");
+    //         setBtnColor("btn btn-dark");
+    //     } else {
+    //         setMyStyle({
+    //             color: 'white',
+    //             backgroundColor: 'black'
+    //         })
+    //         setBtnText("Enable Light Mode");
+    //         setBtnColor("btn btn-light");
+    //     }
+    // }
+
+    let myStyle = {
+      color: props.mode === "dark" ? "white" : "#042743",
+      backgroundColor: props.mode === "dark" ? "rgb(36 74 104)" : "white",
+     
     }
   return (
     <div className="container my-3" style={myStyle}>
@@ -125,11 +131,12 @@ export default function About(props) {
           </div>
         </div>
       </div>
-      <div className="container my-3">
-        <button type="button" className={btnColor} onClick={tooggleStyle}>
-          {btnText}
-        </button>
+      <div className="container">
+        {/* <button onClick={toggleStyle} type="button" className={btnColor}>{btnText}</button> */}
       </div>
-    </div>
-  );
+    </div>  
+  );    
+  
 }
+ 
+

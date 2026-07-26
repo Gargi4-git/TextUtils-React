@@ -40,10 +40,10 @@ function App() {
       <Alert alert={alert} />
       <div className="container my-3">
         <Routes>
-          <Route exact  path="/about" element = {<About />}/>
+          <Route exact  path="/about" element = { <About mode={mode} />} />
 
           <Route exact path="/"  element ={ <TextForm
-          mode={mode}
+          mode={mode}        
           heading="Enter your text here"
           headingSum="Your text summary"
           showAlert={showAlert}

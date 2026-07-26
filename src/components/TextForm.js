@@ -38,21 +38,21 @@ export default function TextForm(props) {
             style ={{backgroundColor: props.mode === 'dark' ? '#13466e' : 'white', color: props.mode === 'dark' ? 'white' : 'black'}}
           ></textarea>
         </div>
-        <button className="btn btn-primary mx-2" onClick={handleUpClick}>
+        <button className="btn btn-primary mx-2 my-2" onClick={handleUpClick}>
           Convert to Uppercase
         </button>
-        <button className="btn btn-primary mx-2" onClick={handleLowClick}>
+        <button className="btn btn-primary mx-2 my-2" onClick={handleLowClick}>
           Convert to Lowercase
         </button>
-        <button className="btn btn-primary mx-2" onClick={clearText}>
+        <button className="btn btn-primary mx-2 my-2" onClick={clearText}>
           Clear Text
         </button>
       </div>
       
       <div className="container" my-3 style={{color: props.mode === 'dark' ? 'white' : '#042743'}}>
         <h1>{props.headingSum}</h1>
-        <p>{text.split(" ").length - 1} words and {text.length} characters</p>
-        <p>{0.008 * (text.split(" ").length - 1)} minutes to read</p>
+        <p>{text.split(/\s+/).filter((ele) => ele !== "").length} words and {text.length} characters</p>
+        <p>{0.008 * (text.split(" ").filter((ele) => ele !== "").length)} minutes to read</p>
         <h2>Preview</h2>
         <p>{text.length > 0 ? text : "Enter text in the textbox above to preview"}</p>
       </div>
